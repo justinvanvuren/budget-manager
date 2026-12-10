@@ -53,7 +53,7 @@ Release 2 I used Claude to review and assist me with any issues and correct mist
   (`"2.50"`), and `print_table` shows missing values as blank. I updated the tests to expect
   `"2.50"` and a blank rank (`test_export_then_read_back`), and they pass.
 
-## 4. In my own words
+## 4. How it works
 
 **Monthly grouping.** After validation, `prepare` turns the date text into a real date with
 `pd.to_datetime` and adds a new column `month` (for example `2026-10`) using
