@@ -2,7 +2,7 @@
 
 Owner: Justin Van Vuren
 
-Reviewed commit: 
+Reviewed commit: 545e57d
 
 A command-line budget manager. Release 1 added, listed, reported and undid transactions.
 Release 2 fixes the Release 1 feedback and adds a pandas analysis of a transaction CSV file:
