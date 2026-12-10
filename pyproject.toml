@@ -1,13 +1,15 @@
 [project]
 name = "budget-manager"
 version = "0.1.0"
-description = "Add your description here"
+description = "Personal budget manager with pandas analysis"
 readme = "README.md"
 authors = [
     { name = "Justin Van Vuren", email = "justin.vanvuren@student.ie.edu" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pandas>=3.1.2",
+]
 
 [project.scripts]
 budget-manager = "budget_manager:main"
@@ -15,3 +17,8 @@ budget-manager = "budget_manager:main"
 [build-system]
 requires = ["uv_build>=0.12.22,<0.13.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
