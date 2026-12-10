@@ -55,30 +55,20 @@ Release 2 I used Claude to review and assist me with any issues and correct mist
 
 ## 4. How it works
 
-**Monthly grouping.** After validation, `prepare` turns the date text into a real date with
-`pd.to_datetime` and adds a new column `month` (for example `2026-10`) using
-`dt.to_period("M")`. `monthly_summary` then groups the valid rows by currency, month and kind
-and sums the amounts. `unstack` turns the two kinds into two columns (income and expenses).
-If a month has no income or no expenses, `reindex` fills that column with 0 so the month still
-appears. Balance is income minus expenses. Because currency is part of the grouping, EUR and
-USD amounts are never added together.
+**Monthly grouping.** I convert each date with `pd.to_datetime` and make a `month` column
+(e.g. `2026-10`) with `dt.to_period("M")`. `monthly_summary` groups the valid rows by currency,
+month and kind and sums the amounts; `unstack` splits income and expenses into two columns,
+and `reindex` fills a missing one with 0. Balance = income − expenses. Currency is a grouping
+key, so EUR and USD are never added together.
 
-**Category percentage.** `expense_ranking` takes only the expense rows, groups them by
-currency and category, sums them and sorts them from highest to lowest within each currency.
-`category_percentages` then calculates the denominator: the total of all expenses in the
-same currency (`groupby("currency").transform("sum")`), shown in the `total_expenses` column.
-Each share is category total / total_expenses x 100, rounded to 2 decimals. If a currency has
-transactions but no expenses (GBP in the sample), there is nothing to divide by, so it gets one
-row with share `N/A` instead.
+**Category percentage.** Using only expenses, `expense_ranking` sums each category per currency
+and sorts it from largest to smallest. The share is category total ÷ total expenses in the same
+currency (`groupby("currency").transform("sum")`) × 100, rounded to 2 decimals. A currency with
+no expenses (GBP in my sample) gets `N/A` instead of dividing by zero.
 
-**Invalid-row handling.** The CSV is read with every value as text, so pandas does not change
-anything while loading, and blank cells are read as missing values. `check_frame` fills
-missing values with an empty string, removes spaces and fixes letter case, then runs one check
-function per column (for example, the date must be `YYYY-MM-DD` and a real calendar date, and
-the amount must be a finite number above 0). It also uses `duplicated(keep=False)` to mark
-every row whose id appears more than once. All messages for a row are joined into a
-`problems` column, and the line number from the file is added. `split_checked` separates rows
-with no problems (used for the analysis) from rows with problems (printed with their row
-number and reasons). The input file is never changed. In the interactive app, `load` keeps the
-invalid rows exactly as they were in the file, and `save` writes them back after the valid
-rows, so they are not lost.
+**Invalid-row handling.** I read the CSV as text so nothing changes on load. `check_frame`
+cleans spaces and letter case, then checks each column (e.g. a real `YYYY-MM-DD` date, an amount
+above 0) and flags repeated ids with `duplicated(keep=False)`. Each bad row's line number and
+reasons go in a `problems` column. `split_checked` keeps clean rows for the analysis and prints
+the bad ones. The original file is never changed, and `save` writes invalid rows back so nothing
+is lost.

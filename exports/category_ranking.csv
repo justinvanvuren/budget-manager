@@ -1,0 +1,10 @@
+currency,rank,category,total_spent,total_expenses,share_of_expenses_pct
+EUR,1,housing,2850.00,3594.34,79.29
+EUR,2,food,339.35,3594.34,9.44
+EUR,3,leisure,225.00,3594.34,6.26
+EUR,4,transport,90.00,3594.34,2.50
+EUR,5,other,89.99,3594.34,2.50
+GBP,,(no expenses),0.00,0.00,N/A
+USD,1,leisure,150.00,217.60,68.93
+USD,2,food,42.60,217.60,19.58
+USD,3,transport,25.00,217.60,11.49
